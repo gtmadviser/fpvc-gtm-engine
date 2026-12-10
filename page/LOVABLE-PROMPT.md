@@ -10,7 +10,7 @@ Update this existing workshop web app for the futurepresent portfolio GTM engine
 GLOBAL RULES (apply across every route: /, /tools, /slides, /stack, plus index.html, public/sitemap.xml, public/robots.txt):
 1. Remove any leftover UVC-specific text if any remains anywhere ("Wed 1 July", "17:15", "Tanso", "uvc-gtm-engine", "uvc.gtmadviser.com"). Set all canonical URLs, OG URLs, sitemap.xml, and robots.txt references to https://fpvc.gtmadviser.com.
 2. Never include any individual workshop participant names or personal details anywhere on any route. Use company-level, clearly labelled illustrative examples only.
-3. No em-dashes anywhere in visible UI copy or page titles (including src/pages/Tools.tsx document.title: change "Modern GTM Tools — Your GTM Adviser" to "Modern GTM Tools | GTM Adviser").
+3. No em-dashes anywhere in visible UI copy or page titles (including src/pages/Tools.tsx document.title: replace the em-dash and set it to "Modern GTM Tools | GTM Adviser").
 4. Keep referral links strictly on the /stack route (StackPage.tsx) with a clear top disclosure banner ("Disclosure: These are Emanuel Morhard / GTM Adviser referral links. Some provide free credits or discounts and support free workshop resources. Use what fits or skip them."). Do not place referral links on the home page /.
 5. Point all "Open the repo" buttons to https://github.com/gtmadviser/fpvc-gtm-engine (use a single REPO_URL constant so it is easy to swap if needed).
 

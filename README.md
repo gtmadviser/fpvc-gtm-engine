@@ -83,7 +83,7 @@ output/                    local generated files (gitignored)
 ## Safety Guardrails
 
 - **Nothing sends automatically.** Sequencer scripts only push into a **paused** campaign and require human review before launch.
-- **No secrets in Git.** `.env`, `*.csv`, `output/`, `.gtm/`, and `internal/` are gitignored.
+- **No secrets in Git.** `.env`, `*.csv`, `output/`, and `.gtm/` are gitignored.
 - **Evidence over fluff.** Cite a public URL for every factual claim about a company and mark unknowns as `Unknown`.
 
 ---
