@@ -1,0 +1,29 @@
+# Local generated outputs stay on your machine
+output/*
+!output/.gitkeep
+
+# Internal workshop prep and participant notes (never commit)
+internal/
+
+# Agent state and caches
+.gtm/
+
+# Lead lists and exports (never commit personal data)
+*.csv
+data/private/
+*.zip
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
