@@ -16,9 +16,8 @@ Everything below requires your decision, credentials, or live browser action. No
 
 ---
 
-## 2. Repo visibility decision (`gtmadviser/fpvc-gtm-engine`) - 2 minutes
-- [ ] Decide before 17:00 whether `https://github.com/gtmadviser/fpvc-gtm-engine` stays **private** (share access with attendees or rely on `fpvc.gtmadviser.com` for Track A) or switches to **public** right before the call so Track B participants can run `git clone https://github.com/gtmadviser/fpvc-gtm-engine.git`.
-- [ ] Note: `internal/PARTICIPANTS.md` is gitignored and NOT in Git history, and no `.env` or CSV exists in the repo. Verify `git status` is clean before switching visibility if you decide to make it public.
+## 2. Repo visibility (`gtmadviser/fpvc-gtm-engine`) - DONE
+- [x] Switched `https://github.com/gtmadviser/fpvc-gtm-engine` to **public** (verified `200 OK`, zero participant names, zero `.env`/CSVs, and `internal/` gitignored). Track B participants can run `git clone https://github.com/gtmadviser/fpvc-gtm-engine.git` directly.
 
 ---
 
