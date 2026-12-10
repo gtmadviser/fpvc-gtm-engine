@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTM Engine Control Room (Illustrative Sample Data)</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #131722;
+    --panel-2: #191f2e;
+    --border: #263047;
+    --text: #eef2ff;
+    --muted: #9aa7c2;
+    --accent: #6ee7b7;
+    --accent-2: #60a5fa;
+    --warn: #fbbf24;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 28px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .banner {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(110, 231, 183, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .status-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: var(--warn);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .kpi.primary {
+    border-color: rgba(110, 231, 183, 0.55);
+    background: linear-gradient(180deg, rgba(110, 231, 183, 0.09), var(--panel));
+  }
+  .kpi-rank {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi.primary .kpi-rank { color: var(--accent); }
+  .kpi-val { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .kpi-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .section-title {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 24px 0 12px;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 960px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .stages { grid-template-columns: 1fr; } }
+  .stage {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .stage-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-2);
+    background: rgba(96, 165, 250, 0.14);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag-live {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(110, 231, 183, 0.12);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag-ext {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(154, 167, 194, 0.12);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .stage h2 { font-size: 17px; font-weight: 650; }
+  .stage p { font-size: 13.5px; color: var(--muted); }
+  .metric-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-top: auto;
+  }
+  .metric-box strong { color: var(--text); }
+  .metric-row { display: flex; justify-content: space-between; padding: 2px 0; }
+  .gates {
+    margin-top: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 800px) { .gates { grid-template-columns: 1fr; } }
+  .gate h3 { font-size: 14px; margin-bottom: 6px; color: var(--accent); }
+  .gate ul { list-style: none; font-size: 13px; color: var(--muted); }
+  .gate li { padding: 3px 0; }
+  .gate li::before { content: "[PASS] "; color: var(--accent); font-weight: 700; font-size: 11px; }
+  .footer {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <span>ILLUSTRATIVE SAMPLE DATA ONLY: Visual teaching aid for the 6-stage GTM engine. Not a live product dashboard or client performance claim.</span>
+    <span>All campaigns staged PAUSED</span>
+  </div>
+
+  <div class="header">
+    <div>
+      <span class="badge">futurepresent portfolio · GTM Engineering Workshop</span>
+      <h1>GTM Engine Control Room</h1>
+      <p class="sub">The playbook is commoditized. The edge is the system you engineer around signals, quality gates, and iteration.</p>
+    </div>
+    <div class="status-pill">Guardrail: Human approval required before launch</div>
+  </div>
+
+  <div class="section-title">Metric Hierarchy (Optimize Closest to Money, Never Open Rates)</div>
+  <div class="kpi-row">
+    <div class="kpi primary">
+      <div class="kpi-rank">Rank #1 (North Star)</div>
+      <div class="kpi-val">6.0</div>
+      <div class="kpi-label">Opportunities per 1,000 reaches (sample)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-rank">Rank #2 (Conversion)</div>
+      <div class="kpi-val">33%</div>
+      <div class="kpi-label">Opportunities per positive reply (sample)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-rank">Rank #3 (Intent)</div>
+      <div class="kpi-val">1.8%</div>
+      <div class="kpi-label">Positive reply rate on delivered (sample)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-rank">Rank #4 (Last / Vanity Trap)</div>
+      <div class="kpi-val">4.9%</div>
+      <div class="kpi-label">Raw reply rate (strip OOO &amp; bounces)</div>
+    </div>
+  </div>
+
+  <div class="section-title">The Six Stages</div>
+  <div class="stages">
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 1</span>
+        <span class="tag-live">Live in Demo 1</span>
+      </div>
+      <h2>Signal ("Why Now?")</h2>
+      <p>Start from an observable event (open roles, M&amp;A, tech stack, post engagers, events), not a static bought list.</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Accounts spotted (sample)</span><strong>120</strong></div>
+        <div class="metric-row"><span>Verified trigger with URL</span><strong>48 (40%)</strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 2</span>
+        <span class="tag-ext">Clay / Waterfall APIs</span>
+      </div>
+      <h2>Enrich &amp; Verify</h2>
+      <p>Run persona waterfalls (exact owner -> COO -> MD) and email waterfalls (Provider A -> B -> verify 100%).</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Verified emails (sample)</span><strong>41 / 48 (85%)</strong></div>
+        <div class="metric-row"><span>Bounce stop rule</span><strong>&lt; 2.0% hard cap</strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 3</span>
+        <span class="tag-live">Live in Demo 1</span>
+      </div>
+      <h2>AI Relevance + Message</h2>
+      <p>Form a 2-line relevance hypothesis first, then draft scenario-first copy passing strict anti-slop gates.</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Email length band</span><strong>50 to 70 words</strong></div>
+        <div class="metric-row"><span>Quality gate pass</span><strong>41 / 41 checked</strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 4</span>
+        <span class="tag-live">Paused Staging (Demo 2)</span>
+      </div>
+      <h2>Sequence with Quality Gates</h2>
+      <p>LinkedIn-first from founder accounts + burner-domain email (2 mailboxes/domain, 20 sends/day, warmed 2 to 3 weeks).</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Campaign status</span><strong>PAUSED (review)</strong></div>
+        <div class="metric-row"><span>Channel mix</span><strong>LinkedIn + 2-step email</strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 5</span>
+        <span class="tag-ext">CRM / Multi-Quarter Loop</span>
+      </div>
+      <h2>Nurture</h2>
+      <p>Non-responders stay in a clean loop triggered by new company events or content, not endless "just bumping this" pings.</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Max touches per burst</span><strong>4 to 7 total</strong></div>
+        <div class="metric-row"><span>Re-entry rule</span><strong>New verified signal</strong></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="stage-num">Stage 6</span>
+        <span class="tag-ext">Weekly GTM Review</span>
+      </div>
+      <h2>Feedback Loop</h2>
+      <p>Replies, meetings, and pipeline flow back into ICP and signal scoring. Kill losers fast; scale confirmed winners.</p>
+      <div class="metric-box">
+        <div class="metric-row"><span>Cadence</span><strong>1 experiment / week</strong></div>
+        <div class="metric-row"><span>Minimum sample</span><strong>200+ sends/arm</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gates">
+    <div class="gate">
+      <h3>Copy Quality Gates</h3>
+      <ul>
+        <li>Scenario first, not product pitch</li>
+        <li>Line 1 impossible to reuse on 10k leads</li>
+        <li>50 to 70 words, zero em-dashes, zero fake stats</li>
+        <li>One soft ask, soft opt-out only in P.S.</li>
+      </ul>
+    </div>
+    <div class="gate">
+      <h3>Deliverability Safeguards</h3>
+      <ul>
+        <li>Never send cold email from primary domain</li>
+        <li>SPF, DKIM, DMARC verified authoritatively</li>
+        <li>100% verified emails before staging</li>
+        <li>Pause immediately if bounce rate &gt; 2%</li>
+      </ul>
+    </div>
+    <div class="gate">
+      <h3>Human-in-the-Loop Contract</h3>
+      <ul>
+        <li>Automate plumbing, keep strategy human</li>
+        <li>Scripts stage PAUSED campaigns only</li>
+        <li>Cite URL per claim, mark unknowns</li>
+        <li>Channel follows ICP (LinkedIn, email, fax, dev)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>GTM Adviser · fpvc.gtmadviser.com</span>
+    <span>Illustrative sample numbers only (0 live sends) · 10 December 2026</span>
+  </div>
+</div>
+</body>
+</html>
