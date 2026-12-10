@@ -1,20 +1,21 @@
-# Live walkthrough (workshop Block 4, ~25 min)
+# Walkthrough: How a Modern B2B GTM Engine Fits Together
 
-A talk track for showing, live, how an agent supports a founder from strategy to a first campaign, on one team's real case. Pick a volunteer team before the block starts.
+A practical overview of how an agentic GTM workspace runs end to end for niche, technical, and enterprise B2B startups.
 
-**Honest framing:** the agent does research, lists, drafts and test setup. The founder keeps the judgment: who to talk to, what to offer, what to say. Show what is real and say what still needs a human.
+**Honest framing:** this repository runs **Signal -> Account Research -> Relevance Hypothesis -> Gated Copy -> Paused Staging** directly on your machine. Waterfall enrichment at scale, CRM hygiene, multi-quarter nurture, and reporting sit in Clay, Supabase, and your CRM. A clean, quality-gated system beats a flashy "sales runs itself on autopilot" claim every time.
 
-## Flow
+## The six stages
 
-0. **Before the block: the network (optional, 3 min).** If the volunteer brought a `Connections.csv`: `python3 scripts/network_import.py`, then let the agent write the `network` block and run `python3 scripts/network_filter.py`. Show the split into buyers, partners and connectors. Do not put real names on a shared screen without the founder's OK.
-1. **Context (2 min).** Paste the team's product, buyer and stall into the agent: `read CLAUDE.md and start. Our product is ___ ...` It stores the answers in `output/brief.md`.
-2. **Market map (5 min).** `prompts/market-map.md`: count the buying unit, pick the motion from the number, list the first Tier 1 accounts. Point out how a small market changes everything downstream.
-3. **One account, deep (5 min).** `prompts/account-research.md` on one Tier 1 account: trigger, buyer vs user, fit score.
-4. **Positioning + first yes (5 min).** `prompts/positioning.md` and `prompts/offer-pricing.md`: one sentence, one small paid next step.
-5. **Message pair (5 min).** `prompts/messaging-ab.md`: variant A and B differ in one thing. Check the quality gates out loud: scenario first, no fake stats, one soft ask, a first line that could only go to this person.
-6. **Optional: stage it (3 min).** With keys: source 20 contacts and push to a *paused* lemlist campaign. Emphasize paused.
+1. **Signal:** why this account, why this week? Open roles, M&A, funding, tech stack, post engagers, website visitors, event attendee lists.
+2. **Enrich:** turn a raw company into roles, personas, and 100% verified contact data using contact and persona waterfalls.
+3. **AI relevance + message:** form a 2-sentence relevance hypothesis first, then draft short, scenario-first copy passing strict quality gates.
+4. **Sequence with quality gates:** LinkedIn-first + burner-domain email, always staged **paused** for human review before launch.
+5. **Nurture:** non-responders re-enter when a fresh signal appears, not via endless "just checking in" pings.
+6. **Feedback loop:** measure closest to money (opportunities per 1,000 reaches > opportunities per reply > positive reply rate > raw reply rate) and run one clean experiment per week.
 
-## Then: hands-on (20 min)
-Every team runs one skill on their own case, Claude Code / Codex or `chatgpt/prompts.md`. Goal: one real artifact per team.
+## Full live scripts
 
-Slides and agenda: `media-lift.gtmadviser.com` and `/slides`.
+- Demo 1 (25 min, Signal to Gated Copy): [`demos/LIVE-SCRIPT.md`](demos/LIVE-SCRIPT.md)
+- Demo 2 (15 min, List Sourcing, Waterfalls, Infra, Paused Staging): [`demos/DEMO-2-LIST-AND-INFRA.md`](demos/DEMO-2-LIST-AND-INFRA.md)
+- Channel-follows-ICP mini-demo: [`demos/fax-channel-mini-demo.md`](demos/fax-channel-mini-demo.md)
+- Pre-run illustrative cases: [`examples/case-neels-ai.md`](examples/case-neels-ai.md), [`examples/case-inca.md`](examples/case-inca.md), [`examples/case-polaron.md`](examples/case-polaron.md), [`examples/case-seltz.md`](examples/case-seltz.md)

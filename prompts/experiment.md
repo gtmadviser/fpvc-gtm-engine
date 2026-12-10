@@ -1,25 +1,25 @@
-# One experiment at a time
+# One Experiment at a Time
 
-Goal: leave the workshop with one experiment you run until 26 November (end of Media Lift), and know how you'll decide.
+Goal: turn your ICP, target research, and gated copy into one concrete 14-day outbound experiment with a preregistered decision rule.
 
-## The card
+## The experiment card
 
-| Field | Example |
+| Field | Example (technical / mid-market B2B) |
 |---|---|
-| Hypothesis | Heads of production respond better to a compliance angle than to a time-saving angle |
-| Audience | 40 German TV production companies delivering to public broadcasters |
-| Channel | Warm intros + LinkedIn |
-| Volume | 20 per variant |
-| Metric (close to money) | Meetings booked, pilots agreed |
-| Owner | Name |
-| End date | 26 Nov |
-| Decision rule | ≥ 3 meetings from B and ≤ 1 from A → switch to B |
+| **Hypothesis** | For PE-backed UK/EU IT MSPs hiring L1 helpdesk staff on HaloPSA, a LinkedIn-first sequence leading with Halo ticket-triage automation will generate more qualified conversations than a generic margin-improvement angle. |
+| **Audience & sample size** | 30 verified Service Directors / COOs (or 15 named accounts for enterprise ABM) |
+| **Channel & sequence** | Bare LinkedIn invite -> DM1 -> 2-step verified email (4 touches max) |
+| **Metric closest to money** | Opportunities per 1,000 reaches (tracked alongside opportunities per reply and positive reply rate; never open rate) |
+| **Safeguard / stop rule** | Pause email immediately if bounce rate > 2% or hostile replies > 0.3% |
+| **Owner** | Founder or GTM Engineer |
+| **Review date** | 14 days from launch |
+| **Decision rule** | >= 2 qualified opportunities or >= 2% positive reply rate -> scale segment; < 0.5% positive replies -> change trigger or persona |
 
 ## Rules
-- One variable per experiment.
-- Pick the metric closest to money you can measure in two weeks.
-- Write the decision rule before you start.
-- After the end date: double down, change one thing, or kill it.
+- Change **one variable** per experiment (trigger, persona, angle, or channel).
+- Preregister the metric and decision rule *before* sending a single message.
+- Beware the reply-vanity trap: strip out-of-office auto-replies and bounces, and judge by positive replies and opportunities, never raw reply count or opens.
 
-## Output: `output/experiment.md`
-The filled card plus the first three actions for tomorrow morning.
+## Output (write to `output/experiment.md`)
+
+Save the filled table plus the exact **3 actions for tomorrow morning** (each taking under 30 minutes). No em-dashes, no invented benchmarks.

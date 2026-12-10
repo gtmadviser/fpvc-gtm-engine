@@ -1,16 +1,10 @@
 # Credits
 
-Some patterns in this repo were adapted (not copied verbatim) from open-source
-GTM repos, with thanks:
+Selected patterns in this workspace were adapted from open-source GTM engineering repositories, with thanks:
 
-- **ColdIQ – GTM Blueprint** (MIT): trigger catalog and the best/worst-customer
-  ICP sharpening trick in `prompts/icp.md`.
-- **GrowthEngineX – Cold Outbound Skills** (MIT): the named first-line strategies
-  and the pre-flight copy checklist in `prompts/copy.md`.
-- **AIDevGTM – GTM Cofounder** (MIT): the idea of a founder brief every skill reads,
-  the stage check, and the review gate in `prompts/start-here.md` and
-  `prompts/cofounder.md`, rewritten for media, B2B2C and B2C founders.
-- **Elias Stråvik – learn-gtm-engineering**: pointers for the "go deeper" links
-  in `README.md` (links only).
+- **ColdIQ - GTM Blueprint** (MIT): trigger catalog and best-fit vs worst-fit ICP sharpening in `prompts/icp.md`.
+- **GrowthEngineX - Cold Outbound Skills** (MIT): named first-line strategies and pre-flight copy checks in `prompts/copy.md`.
+- **AIDevGTM - GTM Cofounder** (MIT): persistent company brief pattern and stage check in `prompts/start-here.md` and `prompts/cofounder.md`.
+- **GTM Adviser - Agentic GTM** (MIT / CC BY 4.0): deliverability thresholds, KPI hierarchy, anti-slop copy gates, and DACH conventions.
 
-Built for the Media Lift × GTM Adviser workshop (nextMedia.Hamburg, November 2026) by Emanuel Morhard / GTM Adviser.
+Built for the **futurepresent portfolio x GTM Adviser workshop** (10 December 2026) by Emanuel Morhard / GTM Adviser (`https://gtmadviser.com`).

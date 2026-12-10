@@ -1,59 +1,30 @@
-# Account / deal research
+# Account and Deal Research
 
-Goal: turn a target company name into a **decision-ready briefing**, what they do, the signal that says "now", the people to reach, how your product maps to their pain, and an honest **fit / priority score**. This is the "deal analysis" skill: useful before an outbound push, before a first call, or to score a list of accounts.
+Goal: turn one named B2B target company into a **decision-ready briefing** with cited public sources, a concrete "why now" trigger, target roles, an honest ICP-fit score (1 to 5), and a 2-sentence relevance hypothesis.
 
-Use your built-in **web search + fetch**. Public sources only, be polite. No paid API needed for one account; for doing this across hundreds, see the stack note at the end.
+Use public sources only (company site, newsroom, careers page, annual reports, press, GitHub, public LinkedIn pages). Cite a URL for every factual claim. Never invent statistics, quotes, or person names. Mark anything unverified as `Unknown`.
 
-> **Before you start**, you need the operator's product context: what it is, who it's for, the painful problem it solves, and the realistic next step (pilot, POC, intro call). Without it you can't judge fit.
+## Steps
 
-## The steps
-
-1. **Identify the company.** Official website + LinkedIn company page + domain. Confirm you have the right entity (watch for same-name companies, the wrong country, parent vs subsidiary).
-2. **Firmographics.** What they do in one line, product/category, customer type (who *they* sell to), employee size band, HQ + key geos, funding stage / ownership, and rough maturity.
-3. **Signals, the "why now".** Hunt for a trigger in the last ~6 months. Check each quickly and note the source + date:
-   | Signal | Where to look |
-   |---|---|
-   | New funding / round | news, Crunchbase, "we raised" posts |
-   | Hiring for a relevant role | careers page, LinkedIn Jobs |
-   | Leadership change / new exec | LinkedIn, press |
-   | Product launch / expansion / new market | their blog, socials, news |
-   | Tech they use (or a gap) | their site, job posts, BuiltWith |
-   | Public complaint / review theme | G2, Trustpilot, socials |
-4. **Map to your product.** Given their context, what is their likely pain, and where does your product fit? Be specific and honest, name the one use case that matters most to *this* account.
-5. **People to reach.** The likely economic buyer, the champion, and the day-to-day user/owner of the problem. Give role + name where public + LinkedIn URL where public. Note who to open with and why.
-6. **Score the fit (1–5) and say why.** 5 = textbook ICP with a live trigger; 1 = poor fit / disqualified. State the reasoning in one or two lines and list any **disqualifiers** (too big/small, wrong geo, no budget, competitor-locked).
-7. **Recommend the next action** + draft one **personalized opener** (follow `prompts/copy.md`: scenario-first, one soft CTA, no em-dashes, no fake stats).
+1. **Confirm the entity.** Official website, HQ, geography, ownership/stage, and exact business unit (avoid mixing up subsidiaries or same-name companies).
+2. **Firmographics (2 lines max).** What they do, who they sell to, rough size, and key markets.
+3. **Find the "why now" trigger (last 12 months).** Look for concrete, dated signals:
+   - Open job postings revealing operational pain or exact tech stack (e.g., PSA/RMM tools, claims handlers, computational R&D scientists)
+   - M&A activity, post-merger integration, new funding, or facility expansion
+   - Leadership changes (new CEO, COO, VP R&D, Head of Claims)
+   - Annual report risk factors, product launches, or GitHub/technical releases
+4. **Target roles (2 to 3 personas).** Identify the likely Champion, Economic Buyer, and Operational User. Include a named individual **only** if publicly verified with a URL; otherwise list the exact job title and note `Unknown (lookup needed)`.
+5. **ICP-fit score (1 to 5).** Score honestly (5 = textbook ICP with live dated trigger; 1 = disqualified) with 2 lines of reasoning and clear disqualifiers or unknowns.
+6. **Relevance hypothesis (2 sentences).** State why this exact account feels this exact pain right now and how your product fits without forcing unnecessary friction.
 
 ## Output (write to `output/account-<slug>.md`)
 
-```markdown
-# <Company>: account briefing
-Fit score: <1-5> · Priority: <high/med/low> · Researched: <date>
+Include:
+1. Account briefing (with URL per factual claim)
+2. Unknowns (explicit bullet list)
+3. "Why now" trigger (dated, sourced)
+4. Target roles table (Priority, Role, Named person or Unknown, Why they care)
+5. ICP-fit score (1 to 5) + reasoning
+6. Relevance hypothesis (2 sentences)
 
-## What they do
-<one or two lines: product, who they sell to, size, geo, stage>
-
-## Why now (signals)
-- <signal>: <source/date>
-- <signal>: <source/date>
-
-## Where we fit
-<the one use case + the likely pain, in their terms>
-
-## Who to reach
-- <Name>, <Role>: <linkedin_url>: open with this person because <reason>
-- <Name>, <Role>: <linkedin_url>
-
-## Fit + disqualifiers
-<why this score; what would kill the deal>
-
-## Next action + opener
-<recommended next step>
-
-> <2-3 line personalized opener, ready to adapt>
-```
-
-Keep it tight, a briefing someone can act on in two minutes. Every claim should have a source or be marked as an assumption. If you can't find a real trigger, say so and score the fit lower; don't invent one.
-
-## Doing this at scale
-For one account, this prompt + web search is enough. To research and **score a whole list** automatically (the "signaling tool" pattern, ICP rating + news scrape per company), the workhorses are **Clay** (enrichment + AI columns + scoring) and **Trigify** (social/buying signals). Ask "what should I use to score accounts at scale?" and the agent will surface them from `RECOMMENDED-STACK.md`.
+Rules: short sentences, no em-dashes, no invented stats. Cite sources and mark unknowns.
